@@ -40,7 +40,7 @@ If 800 students access CloudWise simultaneously, the **Neon Postgres cold-start 
 - Live Demo: `https://cloud-wise-murex.vercel.app`
 - Health Endpoint: `https://cloud-wise-mhhwk9axk-gunjan-2c95.vercel.app/health`
 - GitHub Repo: `https://github.com/imgunjantomer/cloudwise`
-- Demo Video: `YOUR_VIDEO_LINK`
+- Demo Link: `https://drive.google.com/file/d/1IfVukRR5R3reDgf6sSiZes2RTNQwUdkX/view?usp=drivesdk`
 
 ## 8. Declaration
 This is my own individual work completed within the 48-hour hackathon window. AI tools (Gemini) were used for boilerplate code generation, debugging, and documentation assistance.
