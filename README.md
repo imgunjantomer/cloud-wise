@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CloudWise — Service-Model & Cost Advisor
 
-## Getting Started
+## 1. Project Overview
+- **Project Name:** CloudWise
+- **Name & Roll No:** Gunjan Tomer & `2500320100517`
+- **Problem Chosen:** Problem 2 — CloudWise
+- **Summary:** Web app recommending cloud service/deployment models, comparing monthly costs, and simulating 24-hour elasticity.
 
-First, run the development server:
+## 2. System Parameters
+Set in `src/app/lib/config.ts`:
+- Target utilisation: `70%` per instance
+- Minimum instances: `1` at every hour
+- Scale-up delay: `1 hour`
+- ABES Cloud rate card: IaaS Small (₹4/hr, 100 req/s), Medium (₹8/hr, 200 req/s), Large (₹16/hr, 400 req/s), Reserved (40% off, 720 hrs), PaaS (₹6/hr, 150 req/s), SaaS (₹150/user/mo), On-prem (₹2,40,000/36 mo + ₹3,000/mo), Storage (₹2/GB-mo), Data transfer out (₹5/GB).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 3. Technical Architecture
+- **Frontend:** Next.js (App Router, Tailwind CSS, Recharts) on **Vercel** (PaaS / serverless hosting)
+- **Backend API:** Next.js API Routes (`/api/estimate`, `/api/scenarios`, `/health`) on **Vercel Serverless Functions** (PaaS / serverless)
+- **Database:** **Neon Postgres** (Serverless DBaaS / PaaS) storing saved scenarios in JSONB
+- **Object Storage:** Not required
+- **Code:** GitHub (public repository)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 4. Proof of Zero Cost
+- **Vercel Hobby** (free tier), **Neon Free** (free tier, 1 GB storage), **GitHub Free** (public repo).
+- Confirming: No credit/debit card was entered and no paid plan was started.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 5. Scaling to 800 Users
+If 800 students access CloudWise simultaneously, the **Neon Postgres cold-start / connection pool** would likely bottleneck first, followed by serverless function concurrency limits. With Vercel's serverless auto-scaling and Neon's pooled connection string (`-pooler`), compute scales horizontally on demand without manual VM provisioning.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 6. Setup and API
+- Local setup: `npm install`, add `DATABASE_URL` to `.env.local`, run `npm run dev`.
+- Environment variable (`.env.example`): `DATABASE_URL`
+- Endpoints:
+  - `GET /health` — returns roll number, problem number, and git commit SHA
+  - `POST /api/estimate` — calculates recommendation, monthly cost breakdown, and 24-hour elasticity
+  - `GET /api/scenarios` — lists saved scenarios
+  - `POST /api/scenarios` — saves a scenario to Neon Postgres
 
-## Learn More
+## 7. Important Links
+- Live Demo: `https://cloud-wise-murex.vercel.app`
+- Health Endpoint: `https://cloud-wise-mhhwk9axk-gunjan-2c95.vercel.app/health`
+- GitHub Repo: `https://github.com/imgunjantomer/cloudwise`
+- Demo Video: `YOUR_VIDEO_LINK`
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 8. Declaration
+This is my own individual work completed within the 48-hour hackathon window. AI tools (Gemini) were used for boilerplate code generation, debugging, and documentation assistance.
