@@ -42,5 +42,46 @@ If 800 students access CloudWise simultaneously, the **Neon Postgres cold-start 
 - GitHub Repo: `https://github.com/imgunjantomer/cloudwise`
 - Demo Link: `https://drive.google.com/file/d/1IfVukRR5R3reDgf6sSiZes2RTNQwUdkX/view?usp=drivesdk`
 
-## 8. Declaration
-This is my own individual work completed within the 48-hour hackathon window. AI tools (Gemini) were used for boilerplate code generation, debugging, and documentation assistance.
+
+## Architecture Diagram
+
+```text
+[ User / Evaluator Browser ]
+            │
+            ▼ (HTTPS)
+[ Vercel Edge & Serverless Platform ]
+   ├── Next.js Frontend (React, Tailwind CSS, Recharts)
+   └── Next.js API Routes
+          ├── GET  /health         (Metadata & Health Check)
+          ├── POST /api/estimate   (Recommendation, Cost & Elasticity Engine)
+          └── GET/POST /api/scenarios
+                       │
+                       ▼ (DATABASE_URL)
+          [ Neon Serverless Postgres ]
+              (Stores Saved Scenarios)
+
+
+
+              Cloud Services Used for Each Layer
+Frontend & Hosting: Vercel (Next.js App Router, React, TypeScript, Tailwind CSS, Recharts)
+
+Backend / API Layer: Vercel Serverless Functions (Next.js Route Handlers: /api/estimate, /api/scenarios, /health)
+
+Database Layer: Neon Serverless PostgreSQL (@neondatabase/serverless)
+
+Version Control & CI/CD: GitHub (auto-deploys to Vercel on push)
+
+
+
+             Test Login for Evaluators
+Not required — the application is publicly accessible without authentication so evaluators can directly test all features and save scenarios.
+
+
+
+            Declaration of AI Tools Used
+I used Google Gemini for assistance with code debugging, Vercel/Neon deployment steps, API testing guidance, and formatting the README documentation. All final code review, integration, testing, and deployment were carried out by me.
+
+
+
+            Declaration of Own Work
+I, Gunjan Tomer (Roll No: 2500320100517), declare that the CloudWise project submitted here is my own work, built, tested, and deployed by me for this assignment.
