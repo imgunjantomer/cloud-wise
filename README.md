@@ -5,7 +5,7 @@
 - **Name & Roll No:** Gunjan Tomer & `2500320100517`
 - **Problem Chosen:** Problem 2 — CloudWise
 - **Summary:** Web app recommending cloud service/deployment models, comparing monthly costs, and simulating 24-hour elasticity.
-HEL THIS IS M
+HE THIS IS M
 
 ## 2. System Parameters
 Set in `src/app/lib/config.ts`:
