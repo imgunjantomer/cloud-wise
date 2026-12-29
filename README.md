@@ -5,7 +5,7 @@
 - **Name & Roll No:** Gunjan Tomer & `2500320100517`
 - **Problem Chosen:** Problem 2 — CloudWise
 - **Summary:** Web app recommending cloud service/deployment models, comparing monthly costs, and simulating 24-hour elasticity.
- THIS IS MEEEE
+ THIS IS ME
 ## 2. System Parameters
 Set in `src/app/lib/config.ts`:
 - Target utilisation: `70%` per instance
