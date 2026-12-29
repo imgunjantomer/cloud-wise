@@ -6,7 +6,6 @@
 - **Problem Chosen:** Problem 2 — CloudWise
 - **Summary:** Web app recommending cloud service/deployment models, comparing monthly costs, and simulating 24-hour elasticity.
  THIS IS MEEEEEEEEE  
-
 ## 2. System Parameters
 Set in `src/app/lib/config.ts`:
 - Target utilisation: `70%` per instance
